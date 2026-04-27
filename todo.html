@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>To Do List - Galaxy</title>
+  <link rel="stylesheet" href="todo.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <div class="header">
+    TO DO LIST <span class="divider">|</span> GALAXY
+  </div>
+
+  <!-- Tab buttons -->
+  <div class="tabs">
+    <button class="tab active">to-do list</button>
+    <button class="tab">weekly</button>
+    <button class="tab">life goal</button>
+    <button class="tab">all complete</button>
+  </div>
+
+  <!-- Two panels -->
+  <div class="panels">
+
+    <!-- Left: To-Do List (tasks written directly in HTML) -->
+    <div class="todo-panel">
+      <div class="panel-title">to do list</div>
+
+      <div class="add-task-row">
+        <input type="text" class="add-task-input" placeholder="Add new task..." />
+        <button class="add-task-btn" onclick="console.log('todo')">+</button>
+      </div>
+
+      <ul class="task-list">
+
+        <li class="task-item">
+          <input type="checkbox" onchange="toggleDone(this)" />
+          <span class="task-text">Wake up early</span>
+          <button class="img-attach" onclick="openFile()">+</button>
+        </li>
+
+        <li class="task-item">
+          <input type="checkbox" checked onchange="toggleDone(this)" />
+          <span class="task-text done">Exercise for 30 minutes</span>
+          <button class="img-attach" onclick="openFile()">+</button>
+        </li>
+
+        <li class="task-item">
+          <input type="checkbox" onchange="toggleDone(this)" />
+          <span class="task-text">Read 10 pages</span>
+          <button class="img-attach" onclick="openFile()">+</button>
+        </li>
+
+        <li class="task-item">
+          <input type="checkbox" checked onchange="toggleDone(this)" />
+          <span class="task-text done">Drink 8 glasses of water</span>
+          <button class="img-attach" onclick="openFile()">+</button>
+        </li>
+
+        <li class="task-item">
+          <input type="checkbox" onchange="toggleDone(this)" />
+          <span class="task-text">Plan tomorrow's tasks</span>
+          <button class="img-attach" onclick="openFile()">+</button>
+        </li>
+
+      </ul>
+    </div>
+
+    <!-- Right: Image Preview -->
+    <div class="image-panel">
+      <div class="placeholder-x" id="placeholderX"></div>
+      <div class="preview-wrap" id="previewWrap">
+        <img id="previewImg" alt="Uploaded preview" />
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Link to achievement page -->
+  <div class="bottom-nav">
+    <a href="achievement.html">&#11088; View Achievements</a>
+  </div>
+
+  <!-- Hidden file input -->
+  <input type="file" id="fileInput" accept="image/*" onchange="handleFileUpload(event)" />
+
+  <script>
+    // Strike through task text when checkbox is toggled
+    function toggleDone(checkbox) {
+      var span = checkbox.nextElementSibling;
+      if (checkbox.checked) {
+        span.classList.add('done');
+      } else {
+        span.classList.remove('done');
+      }
+    }
+
+    // Open file picker
+    function openFile() {
+      document.getElementById('fileInput').click();
+    }
+
+    // Show chosen image in the right panel
+    function handleFileUpload(event) {
+      var file = event.target.files[0];
+      if (!file) return;
+
+      var reader = new FileReader();
+      reader.onload = function(e) {
+        document.getElementById('previewImg').src = e.target.result;
+        document.getElementById('previewWrap').classList.add('show');
+        document.getElementById('placeholderX').style.display = 'none';
+      };
+      reader.readAsDataURL(file);
+      event.target.value = '';
+    }
+
+</script>
+
+</body>
+</html>

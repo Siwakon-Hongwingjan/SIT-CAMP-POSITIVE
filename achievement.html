@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Galaxy Achievement</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@300;400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="achievement.css" />
+</head>
+<body>
+
+  <div class="title">GALAXY</div>
+
+  <!-- Constellation map -->
+  <div class="constellation">
+
+    <!-- Star: click to see completed tasks -->
+    <button class="star-btn" style="left: 60px; top: 140px;" onclick="showAchievements()">&#11088;</button>
+
+    <!-- Days counter (mockup) -->
+    <div class="days-label" style="left: 18px; top: 185px;">2 / 30 days</div>
+
+    <!-- Lock nodes along the path -->
+    <div class="lock" style="left: 170px; top: 90px;">&#128274;</div>
+    <div class="lock" style="left: 290px; top: 160px;">&#128274;</div>
+    <div class="lock" style="left: 400px; top: 100px;">&#128274;</div>
+    <div class="lock" style="left: 520px; top: 130px;">&#128274;</div>
+    <div class="lock" style="left: 600px; top: 200px;">&#128274;</div>
+
+  </div>
+
+  <a href="todo.html" class="back-link">&#8592; Back to To-Do List</a>
+
+  <!-- Dark overlay behind popup -->
+  <div class="overlay" id="overlay" onclick="closePopup()"></div>
+
+  <!-- Popup: mock completed tasks -->
+  <div class="popup" id="popup">
+    <h3>COMPLETED TASKS</h3>
+    <div class="popup-item">&#9989; Exercise for 30 minutes</div>
+    <div class="popup-item">&#9989; Drink 8 glasses of water</div>
+    <button class="close-btn" onclick="closePopup()">Close</button>
+  </div>
+
+  <script>
+    // Open popup
+    function showAchievements() {
+      document.getElementById('popup').classList.add('show');
+      document.getElementById('overlay').classList.add('show');
+    }
+
+    // Close popup
+    function closePopup() {
+      document.getElementById('popup').classList.remove('show');
+      document.getElementById('overlay').classList.remove('show');
+    }
+  </script>
+
+</body>
+</html>

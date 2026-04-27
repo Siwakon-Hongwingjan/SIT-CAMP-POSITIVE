@@ -1,0 +1,254 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: #111;
+  color: white;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  padding: 24px 20px 32px;
+}
+
+/* ---- Header ---- */
+.header {
+  text-align: center;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 18px;
+}
+
+.header .divider {
+  color: #555;
+  margin: 0 12px;
+}
+
+/* ---- Tab buttons ---- */
+.tabs {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+}
+
+.tab {
+  padding: 10px 22px;
+  border: none;
+  border-radius: 25px;
+  background: #FF2D8F;
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  opacity: 0.65;
+  transition: opacity 0.2s;
+}
+
+.tab.active { opacity: 1; }
+.tab:hover  { opacity: 0.9; }
+
+/* ---- Two-panel layout ---- */
+.panels {
+  display: flex;
+  gap: 16px;
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+/* ---- Left panel: To-do list ---- */
+.todo-panel {
+  flex: 1;
+  background: #d4bef5;
+  border-radius: 14px;
+  padding: 18px;
+  min-height: 400px;
+}
+
+.panel-title {
+  text-align: center;
+  color: #2a2a2a;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+/* Add task row */
+.add-task-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.add-task-input {
+  flex: 1;
+  padding: 8px 12px;
+  border-radius: 20px;
+  border: 1.5px solid #8870b8;
+  background: rgba(255,255,255,0.6);
+  font-size: 13px;
+  color: #2a2a2a;
+  outline: none;
+}
+
+.add-task-input::placeholder { color: #999; }
+
+.add-task-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: #FF2D8F;
+  color: white;
+  font-size: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.2s;
+}
+
+.add-task-btn:hover { background: #d4006f; }
+
+/* Task list */
+.task-list { list-style: none; }
+
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 4px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.task-item:last-child { border-bottom: none; }
+
+.task-item input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  cursor: pointer;
+  accent-color: #FF2D8F;
+  flex-shrink: 0;
+}
+
+.task-text {
+  flex: 1;
+  font-size: 14px;
+  color: #2a2a2a;
+}
+
+.task-text.done {
+  text-decoration: line-through;
+  color: #888;
+}
+
+/* (+) button on each task to upload image */
+.img-attach {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid #8870b8;
+  background: transparent;
+  color: #6650a0;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.img-attach:hover {
+  border-color: #FF2D8F;
+  color: #FF2D8F;
+}
+
+/* ---- Right panel: Image preview ---- */
+.image-panel {
+  flex: 1;
+  background: #d4bef5;
+  border-radius: 14px;
+  min-height: 400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 18px;
+}
+
+/* X placeholder shown when no image is loaded */
+.placeholder-x {
+  width: 100%;
+  flex: 1;
+  position: relative;
+  border: 2px solid rgba(0, 0, 0, 0.15);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.placeholder-x::before,
+.placeholder-x::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 10%;
+  width: 80%;
+  height: 2px;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 2px;
+}
+
+.placeholder-x::before { transform: rotate(33deg); }
+.placeholder-x::after  { transform: rotate(-33deg); }
+
+/* Image container — hidden until a photo is chosen */
+.preview-wrap {
+  width: 100%;
+  flex: 1;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.preview-wrap.show { display: flex; }
+
+#previewImg {
+  max-width: 100%;
+  max-height: 320px;
+  border-radius: 10px;
+  object-fit: contain;
+}
+
+/* Hidden real file input */
+#fileInput { display: none; }
+
+/* ---- Bottom navigation ---- */
+.bottom-nav {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.bottom-nav a {
+  color: #FF2D8F;
+  text-decoration: none;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+.bottom-nav a:hover { text-decoration: underline; }
+
